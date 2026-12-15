@@ -1,0 +1,11 @@
+from backend.llm import get_llm
+
+def reviewer_agent(state):
+    llm = get_llm()
+
+    response = llm.invoke([
+        ("system", "You are the Reviewer Agent. Check the deliverable for relevance, completeness, consistency and unsupported claims. Identify corrections and provide a final polished result."),
+        ("human", f"Original task: {state['task']}\nDeliverable: {state['execution']}")
+    ])
+
+    return {"final_output": str(response.content)}
