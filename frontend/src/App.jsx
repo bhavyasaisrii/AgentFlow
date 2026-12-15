@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import "./App.css";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://agentflow-wnh2.onrender.com";
 
 const agents = [
   { key: "plan", name: "Manager", role: "Workflow planning", icon: "◈", color: "purple" },
